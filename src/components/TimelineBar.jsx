@@ -1,7 +1,7 @@
 import React, { useState, useRef, useMemo, useCallback, useEffect } from 'react';
 
 // ======================= Constants =======================
-const MIN_YEAR = -2100, MAX_YEAR = 2030;
+const MIN_YEAR = -3200, MAX_YEAR = 2030;
 const TOTAL_YEARS = MAX_YEAR - MIN_YEAR;
 const LEFT_MARGIN = 80, RIGHT_MARGIN = 30;
 
@@ -92,18 +92,24 @@ function buildAllEvents(sections, ppy) {
       if (civ.periods) {
         civ.periods.forEach(p => {
           (p.events || []).forEach(e => {
-            const key = `${e.year}-${e.title}`;
-            if (!all.some(x => `${x.year}-${x.title}` === key)) all.push(e);
+            const key = `${e.year || e.startYear}-${e.title}`;
+            if (!all.some(x => `${x.year || x.startYear}-${x.title}` === key)) all.push(e);
           });
         });
       }
       all.forEach(e => {
-        const yr = parseYearNum(e.year);
+        const startYear = e.startYear != null ? parseYearNum(e.startYear) : parseYearNum(e.year);
+        const endYear = e.endYear != null ? parseYearNum(e.endYear) : null;
+        const isRange = endYear != null && endYear > startYear;
+        const x = yearToX(startYear, ppy);
+        const x2 = isRange ? yearToX(endYear, ppy) : x;
         result.push({
-          year: yr, yearLabel: yr < 0 ? `前${Math.abs(yr)}` : `${yr}`,
+          year: startYear, endYear: endYear,
+          yearLabel: startYear < 0 ? `前${Math.abs(startYear)}` : `${startYear}`,
+          yearLabel2: endYear ? (endYear < 0 ? `前${Math.abs(endYear)}` : `${endYear}`) : '',
           title: e.title, desc: e.desc || '',
           civId: civ.id, civName: civ.name, color: civ.color,
-          x: yearToX(yr, ppy),
+          x, x2, isRange,
         });
       });
     });
@@ -113,10 +119,18 @@ function buildAllEvents(sections, ppy) {
 }
 
 function buildTicks(ppy) {
-  const ticks = []; const step = 500;
+  const ticks = []; const step = 1000;
   for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) {
     ticks.push({ year: y, label: y < 0 ? `前${Math.abs(y)}` : y === 0 ? '公元' : `${y}`, x: yearToX(y, ppy) });
   }
+  // Add some 500-year mid-ticks without labels
+  const halfStep = 500;
+  for (let y = Math.ceil(MIN_YEAR / halfStep) * halfStep; y <= MAX_YEAR; y += halfStep) {
+    if (y % step !== 0) {
+      ticks.push({ year: y, label: '', x: yearToX(y, ppy), minor: true });
+    }
+  }
+  ticks.sort((a, b) => a.year - b.year);
   return ticks;
 }
 
@@ -269,18 +283,41 @@ function TimelineBar({ sections, onSelect, selectedId, onSectionsChange }) {
           {/* ── EVENTS ── */}
           <g className="ev-layer">
             {positionedEvents.map((ev, i) => (
-              <g key={i} className={`ev-g ${hoveredEv === i ? 'hv' : ''}`}
-                onMouseEnter={(e) => { setHoveredEv(i); showTip('event', ev, e); }}
-                onMouseLeave={() => { setHoveredEv(null); hideTip(); }}
-                onClick={() => onSelect && onSelect(ev.civId, 'world')}
-                style={{ cursor: 'pointer' }}>
-                {ev.evRow < EVENT_H - 16 && (
+              ev.isRange ? (
+                // Range event: horizontal bar
+                <g key={i} className={`ev-g ${hoveredEv === i ? 'hv' : ''}`}
+                  onMouseEnter={(e) => { setHoveredEv(i); showTip('event', ev, e); }}
+                  onMouseLeave={() => { setHoveredEv(null); hideTip(); }}
+                  onClick={() => onSelect && onSelect(ev.civId, 'world')}
+                  style={{ cursor: 'pointer' }}>
                   <line x1={ev.x} y1={ev.evRow + 10} x2={ev.x} y2={EVENT_H - 4}
-                    stroke={ev.color} strokeWidth="1" strokeOpacity="0.25" strokeDasharray="3 2" />
-                )}
-                <circle cx={ev.x} cy={ev.evRow + 10} r="5"
-                  fill={ev.color} stroke="var(--bg-secondary)" strokeWidth="2.5" className="ev-dot" />
-              </g>
+                    stroke={ev.color} strokeWidth="1" strokeOpacity="0.2" strokeDasharray="3 2" />
+                  <line x1={ev.x2} y1={ev.evRow + 10} x2={ev.x2} y2={EVENT_H - 4}
+                    stroke={ev.color} strokeWidth="1" strokeOpacity="0.2" strokeDasharray="3 2" />
+                  <line x1={ev.x} y1={ev.evRow + 4} x2={ev.x2} y2={ev.evRow + 4}
+                    stroke={ev.color} strokeWidth="3" strokeOpacity="0.5" rx="2" />
+                  <rect x={ev.x} y={ev.evRow + 1} width={ev.x2 - ev.x} height="6"
+                    fill={ev.color} fillOpacity="0.2" rx="2" />
+                  <circle cx={ev.x} cy={ev.evRow + 4} r="4"
+                    fill={ev.color} stroke="var(--bg-secondary)" strokeWidth="2" className="ev-dot" />
+                  <circle cx={ev.x2} cy={ev.evRow + 4} r="3"
+                    fill={ev.color} stroke="var(--bg-secondary)" strokeWidth="1.5" />
+                </g>
+              ) : (
+                // Single event: dot
+                <g key={i} className={`ev-g ${hoveredEv === i ? 'hv' : ''}`}
+                  onMouseEnter={(e) => { setHoveredEv(i); showTip('event', ev, e); }}
+                  onMouseLeave={() => { setHoveredEv(null); hideTip(); }}
+                  onClick={() => onSelect && onSelect(ev.civId, 'world')}
+                  style={{ cursor: 'pointer' }}>
+                  {ev.evRow < EVENT_H - 16 && (
+                    <line x1={ev.x} y1={ev.evRow + 10} x2={ev.x} y2={EVENT_H - 4}
+                      stroke={ev.color} strokeWidth="1" strokeOpacity="0.25" strokeDasharray="3 2" />
+                  )}
+                  <circle cx={ev.x} cy={ev.evRow + 10} r="5"
+                    fill={ev.color} stroke="var(--bg-secondary)" strokeWidth="2.5" className="ev-dot" />
+                </g>
+              )
             ))}
           </g>
 
@@ -447,12 +484,14 @@ function TimelineBar({ sections, onSelect, selectedId, onSectionsChange }) {
               stroke="var(--border-color)" strokeWidth="1" />
             {ticks.map((tick, i) => (
               <g key={i}>
-                <line x1={tick.x} y1={BAR_START_Y + totalH - SCALE_H - 18}
+                <line x1={tick.x} y1={BAR_START_Y + totalH - SCALE_H - (tick.minor ? 14 : 18)}
                   x2={tick.x} y2={BAR_START_Y + totalH - SCALE_H - 10}
-                  stroke="var(--text-muted)" strokeWidth="1" />
-                <text x={tick.x} y={BAR_START_Y + totalH - SCALE_H}
-                  textAnchor="middle" fill="var(--text-muted)" fontSize="10"
-                  fontFamily="var(--font-sans)">{tick.label}</text>
+                  stroke="var(--text-muted)" strokeWidth={tick.minor ? "0.5" : "1"} />
+                {!tick.minor && (
+                  <text x={tick.x} y={BAR_START_Y + totalH - SCALE_H}
+                    textAnchor="middle" fill="var(--text-muted)" fontSize="10"
+                    fontFamily="var(--font-sans)">{tick.label}</text>
+                )}
               </g>
             ))}
           </g>
@@ -474,7 +513,8 @@ function TimelineBar({ sections, onSelect, selectedId, onSectionsChange }) {
           {tooltip.type === 'event' && (
             <>
               <div className="tl-tip-title" style={{ color: tooltip.data.color }}>{tooltip.data.title}</div>
-              <div className="tl-tip-sub">{tooltip.data.yearLabel} · {tooltip.data.civName}</div>
+              <div className="tl-tip-sub">{tooltip.data.isRange
+                ? `${tooltip.data.yearLabel}–${tooltip.data.yearLabel2}` : tooltip.data.yearLabel} · {tooltip.data.civName}</div>
               {tooltip.data.desc && <div className="tl-tip-desc">{tooltip.data.desc}</div>}
             </>
           )}
