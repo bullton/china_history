@@ -137,17 +137,43 @@ function buildTicks(ppy) {
 // Convert a civilization (with periods) to a segment like a Chinese dynasty
 function civToSegment(civ) {
   if (civ.periods && civ.periods.length > 0) {
-    const periods = civ.periods.map(p => ({
-      label: p.name, start: p.startYear || civ.startYear, end: p.endYear || civ.endYear,
-      rulers: [...(p.rulers || []), ...(p.leaders || [])],
-    }));
-    const { rowAssign, nRows } = assignRows(periods.map(p => ({ start: p.start, end: p.end })));
-    const subData = periods.map((p, i) => ({
-      ...p, rowIdx: rowAssign[i],
-      emperorSegs: buildEmperorSegments(p.rulers || [], p.start, p.end, civ.color),
-    }));
-    return { id: civ.id, name: civ.name, start: civ.startYear, end: civ.endYear,
-      color: civ.color, hasSubs: true, subData, nSubRows: nRows };
+    // Check if periods have their own rulers, or rulers are at civ level
+    const periodsHaveRulers = civ.periods.some(p => (p.rulers && p.rulers.length > 0) || (p.leaders && p.leaders.length > 0));
+
+    if (periodsHaveRulers) {
+      // Each period has its own rulers → Chinese-style sub-periods
+      const periods = civ.periods.map(p => ({
+        label: p.name, start: p.startYear || civ.startYear, end: p.endYear || civ.endYear,
+        rulers: [...(p.rulers || []), ...(p.leaders || [])],
+      }));
+      const { rowAssign, nRows } = assignRows(periods.map(p => ({ start: p.start, end: p.end })));
+      const subData = periods.map((p, i) => ({
+        ...p, rowIdx: rowAssign[i],
+        emperorSegs: buildEmperorSegments(p.rulers || [], p.start, p.end, civ.color),
+      }));
+      return { id: civ.id, name: civ.name, start: civ.startYear, end: civ.endYear,
+        color: civ.color, hasSubs: true, subData, nSubRows: nRows };
+    } else {
+      // Periods are just era labels; rulers are at civilization level
+      const rulers = [...(civ.rulers || []), ...(civ.leaders || [])];
+      const { rowAssign, nRows } = assignRows(civ.periods.map(p => ({ start: p.startYear || civ.startYear, end: p.endYear || civ.endYear })));
+      const subData = civ.periods.map((p, i) => {
+        const pStart = p.startYear || civ.startYear;
+        const pEnd = p.endYear || civ.endYear;
+        // Filter rulers that fall within this period, distribute evenly if no years
+        const periodRulers = rulers.filter(r => {
+          const rng = parseYearsRange(r.years);
+          if (!rng) return true; // no years → include in all periods
+          return rng[0] < pEnd && rng[1] > pStart;
+        });
+        return {
+          label: p.name, start: pStart, end: pEnd, rowIdx: rowAssign[i],
+          emperorSegs: buildEmperorSegments(periodRulers.length > 0 ? periodRulers : rulers, pStart, pEnd, civ.color),
+        };
+      });
+      return { id: civ.id, name: civ.name, start: civ.startYear, end: civ.endYear,
+        color: civ.color, hasSubs: true, subData, nSubRows: nRows };
+    }
   } else {
     const rulers = [...(civ.rulers || []), ...(civ.leaders || [])];
     const emperorSegs = buildEmperorSegments(rulers, civ.startYear, civ.endYear, civ.color);
