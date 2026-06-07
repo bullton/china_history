@@ -105,8 +105,11 @@ function App() {
 
   const handleSelect = (id, source) => {
     setSelectedId(id);
-    if (source === 'world' && viewMode === 'china') {
-      setViewMode('world');
+    if (viewMode === 'china' && source === 'world') {
+      const isChinaId = sections.slice(0, 1).some(s => s.civilizations.some(c => c.id === id));
+      if (!isChinaId) {
+        setViewMode('world');
+      }
     }
   };
 
