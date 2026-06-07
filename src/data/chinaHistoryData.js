@@ -108,7 +108,7 @@ const chinaHistoryData = [
       {
         name: '战国时期',
         startYear: -475,
-        endYear: -221,
+        endYear: -256,
         description: '七雄并立，各国变法图强，秦统一天下',
         rulers: [
           { name: '周元王(姬仁)', reign: '前475-前469', years: '-475--469', intro: '战国时期开始' },
@@ -122,7 +122,6 @@ const chinaHistoryData = [
           { year: '-260', title: '长平之战', desc: '秦将白起大败赵军，坑杀降卒40万' },
           { year: '-256', title: '周朝灭亡', desc: '秦灭周，东周结束' },
           { year: '-230', title: '秦灭韩国', desc: '秦统一战争开始' },
-          { year: '-221', title: '秦始皇统一', desc: '秦灭六国，完成统一' },
         ]
       }
     ],
@@ -130,7 +129,6 @@ const chinaHistoryData = [
       { year: '-770', title: '春秋争霸开始', desc: '周室衰微，诸侯争霸' },
       { year: '-551', title: '孔子诞生', desc: '儒家学派创始人' },
       { year: '-475', title: '战国时代', desc: '七雄并立，群雄逐鹿' },
-      { year: '-221', title: '秦灭六国', desc: '秦始皇完成统一大业' },
     ]
   },
   {
