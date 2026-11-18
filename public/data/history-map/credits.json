@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "usedFor": "历史世界地图页面各时期政体版图",
+      "title": "Historical Basemaps: Historical boundaries of world countries and cultural regions",
+      "author": "Andre Ourednik 及贡献者",
+      "sourcePage": "https://github.com/aourednik/historical-basemaps",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "modifications": "按 10% 简化并转为 TopoJSON，年份范围 -8000 至 2010"
+    }
+  ]
+}

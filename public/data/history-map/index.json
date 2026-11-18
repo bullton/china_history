@@ -1,0 +1,376 @@
+{
+  "source": {
+    "name": "Historical Basemaps",
+    "repository": "https://github.com/aourednik/historical-basemaps",
+    "license": "GPL-3.0",
+    "note": "边界为近似复原，按时期快照呈现，非连续演化；部分地区精度有限。"
+  },
+  "generated": "2026-11-17T16:37:14.979Z",
+  "simplify": "10%",
+  "epochs": [
+    {
+      "year": -8000,
+      "key": "bc8000",
+      "file": "bc8000.topo.json",
+      "count": 134,
+      "size": 46398
+    },
+    {
+      "year": -5000,
+      "key": "bc5000",
+      "file": "bc5000.topo.json",
+      "count": 279,
+      "size": 178309
+    },
+    {
+      "year": -4000,
+      "key": "bc4000",
+      "file": "bc4000.topo.json",
+      "count": 136,
+      "size": 47025
+    },
+    {
+      "year": -3000,
+      "key": "bc3000",
+      "file": "bc3000.topo.json",
+      "count": 138,
+      "size": 47668
+    },
+    {
+      "year": -2000,
+      "key": "bc2000",
+      "file": "bc2000.topo.json",
+      "count": 145,
+      "size": 55664
+    },
+    {
+      "year": -1500,
+      "key": "bc1500",
+      "file": "bc1500.topo.json",
+      "count": 163,
+      "size": 59313
+    },
+    {
+      "year": -1000,
+      "key": "bc1000",
+      "file": "bc1000.topo.json",
+      "count": 163,
+      "size": 60217
+    },
+    {
+      "year": -700,
+      "key": "bc700",
+      "file": "bc700.topo.json",
+      "count": 174,
+      "size": 63071
+    },
+    {
+      "year": -500,
+      "key": "bc500",
+      "file": "bc500.topo.json",
+      "count": 189,
+      "size": 63176
+    },
+    {
+      "year": -400,
+      "key": "bc400",
+      "file": "bc400.topo.json",
+      "count": 190,
+      "size": 66253
+    },
+    {
+      "year": -323,
+      "key": "bc323",
+      "file": "bc323.topo.json",
+      "count": 149,
+      "size": 59521
+    },
+    {
+      "year": -300,
+      "key": "bc300",
+      "file": "bc300.topo.json",
+      "count": 158,
+      "size": 61850
+    },
+    {
+      "year": -200,
+      "key": "bc200",
+      "file": "bc200.topo.json",
+      "count": 183,
+      "size": 64868
+    },
+    {
+      "year": -100,
+      "key": "bc100",
+      "file": "bc100.topo.json",
+      "count": 233,
+      "size": 72638
+    },
+    {
+      "year": -1,
+      "key": "bc1",
+      "file": "bc1.topo.json",
+      "count": 442,
+      "size": 135678
+    },
+    {
+      "year": 100,
+      "key": "100",
+      "file": "100.topo.json",
+      "count": 440,
+      "size": 137318
+    },
+    {
+      "year": 200,
+      "key": "200",
+      "file": "200.topo.json",
+      "count": 354,
+      "size": 120537
+    },
+    {
+      "year": 300,
+      "key": "300",
+      "file": "300.topo.json",
+      "count": 466,
+      "size": 142474
+    },
+    {
+      "year": 400,
+      "key": "400",
+      "file": "400.topo.json",
+      "count": 367,
+      "size": 116156
+    },
+    {
+      "year": 500,
+      "key": "500",
+      "file": "500.topo.json",
+      "count": 205,
+      "size": 71247
+    },
+    {
+      "year": 600,
+      "key": "600",
+      "file": "600.topo.json",
+      "count": 204,
+      "size": 74715
+    },
+    {
+      "year": 700,
+      "key": "700",
+      "file": "700.topo.json",
+      "count": 253,
+      "size": 79657
+    },
+    {
+      "year": 800,
+      "key": "800",
+      "file": "800.topo.json",
+      "count": 225,
+      "size": 80721
+    },
+    {
+      "year": 900,
+      "key": "900",
+      "file": "900.topo.json",
+      "count": 244,
+      "size": 86416
+    },
+    {
+      "year": 1000,
+      "key": "1000",
+      "file": "1000.topo.json",
+      "count": 264,
+      "size": 94720
+    },
+    {
+      "year": 1100,
+      "key": "1100",
+      "file": "1100.topo.json",
+      "count": 235,
+      "size": 88387
+    },
+    {
+      "year": 1200,
+      "key": "1200",
+      "file": "1200.topo.json",
+      "count": 286,
+      "size": 95571
+    },
+    {
+      "year": 1279,
+      "key": "1279",
+      "file": "1279.topo.json",
+      "count": 247,
+      "size": 80767
+    },
+    {
+      "year": 1300,
+      "key": "1300",
+      "file": "1300.topo.json",
+      "count": 237,
+      "size": 79105
+    },
+    {
+      "year": 1400,
+      "key": "1400",
+      "file": "1400.topo.json",
+      "count": 233,
+      "size": 79563
+    },
+    {
+      "year": 1492,
+      "key": "1492",
+      "file": "1492.topo.json",
+      "count": 1946,
+      "size": 760852
+    },
+    {
+      "year": 1500,
+      "key": "1500",
+      "file": "1500.topo.json",
+      "count": 291,
+      "size": 103470
+    },
+    {
+      "year": 1530,
+      "key": "1530",
+      "file": "1530.topo.json",
+      "count": 494,
+      "size": 158863
+    },
+    {
+      "year": 1600,
+      "key": "1600",
+      "file": "1600.topo.json",
+      "count": 866,
+      "size": 291408
+    },
+    {
+      "year": 1650,
+      "key": "1650",
+      "file": "1650.topo.json",
+      "count": 778,
+      "size": 259172
+    },
+    {
+      "year": 1700,
+      "key": "1700",
+      "file": "1700.topo.json",
+      "count": 782,
+      "size": 258746
+    },
+    {
+      "year": 1715,
+      "key": "1715",
+      "file": "1715.topo.json",
+      "count": 758,
+      "size": 257783
+    },
+    {
+      "year": 1783,
+      "key": "1783",
+      "file": "1783.topo.json",
+      "count": 641,
+      "size": 224136
+    },
+    {
+      "year": 1800,
+      "key": "1800",
+      "file": "1800.topo.json",
+      "count": 627,
+      "size": 221392
+    },
+    {
+      "year": 1815,
+      "key": "1815",
+      "file": "1815.topo.json",
+      "count": 436,
+      "size": 158836
+    },
+    {
+      "year": 1878,
+      "key": "1878",
+      "file": "1878.topo.json",
+      "count": 239,
+      "size": 84889
+    },
+    {
+      "year": 1880,
+      "key": "1880",
+      "file": "1880.topo.json",
+      "count": 236,
+      "size": 82439
+    },
+    {
+      "year": 1900,
+      "key": "1900",
+      "file": "1900.topo.json",
+      "count": 270,
+      "size": 87813
+    },
+    {
+      "year": 1914,
+      "key": "1914",
+      "file": "1914.topo.json",
+      "count": 177,
+      "size": 69095
+    },
+    {
+      "year": 1920,
+      "key": "1920",
+      "file": "1920.topo.json",
+      "count": 207,
+      "size": 85195
+    },
+    {
+      "year": 1930,
+      "key": "1930",
+      "file": "1930.topo.json",
+      "count": 209,
+      "size": 82868
+    },
+    {
+      "year": 1938,
+      "key": "1938",
+      "file": "1938.topo.json",
+      "count": 254,
+      "size": 92672
+    },
+    {
+      "year": 1945,
+      "key": "1945",
+      "file": "1945.topo.json",
+      "count": 227,
+      "size": 79466
+    },
+    {
+      "year": 1960,
+      "key": "1960",
+      "file": "1960.topo.json",
+      "count": 197,
+      "size": 75383
+    },
+    {
+      "year": 1994,
+      "key": "1994",
+      "file": "1994.topo.json",
+      "count": 240,
+      "size": 178510
+    },
+    {
+      "year": 2000,
+      "key": "2000",
+      "file": "2000.topo.json",
+      "count": 240,
+      "size": 119976
+    },
+    {
+      "year": 2010,
+      "key": "2010",
+      "file": "2010.topo.json",
+      "count": 240,
+      "size": 119967
+    }
+  ]
+}

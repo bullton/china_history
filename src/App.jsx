@@ -53,7 +53,7 @@ function buildSections() {
     id: 'region-china',
     name: '中国',
     color: '#d4a843',
-    civilizations: chinaHistoryData.map(dyn => ({
+    civilizations: [...chinaHistoryData].sort((a, b) => a.startYear - b.startYear).map(dyn => ({
       id: dyn.id, name: dyn.name, startYear: dyn.startYear, endYear: dyn.endYear,
       color: dyn.color, description: dyn.description,
       periods: dyn.subPeriods ? dyn.subPeriods.map(sp => ({
@@ -127,6 +127,8 @@ function App() {
           <button className={`toggle-btn ${viewMode === 'world' ? 'active' : ''}`}
             onClick={() => setViewMode('world')}>世界历史</button>
         </div>
+
+        <a className="header-link" href="/map.html">历史世界地图 →</a>
       </header>
 
       {/* Search */}

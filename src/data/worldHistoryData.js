@@ -518,7 +518,8 @@ const worldHistoryData = [
         color: '#8e44ad',
         description: '从阿契美尼德帝国到现代伊朗的悠久文明。',
         periods: [
-          { name: '阿契美尼德帝国', startYear: -700, endYear: -330, color: '#8e44ad' },
+          { name: '米底王国', startYear: -700, endYear: -550, color: '#7d3c98' },
+          { name: '阿契美尼德帝国', startYear: -550, endYear: -330, color: '#8e44ad' },
           { name: '塞琉古帝国', startYear: -312, endYear: -63, color: '#9b59b6' },
           { name: '帕提亚帝国', startYear: -247, endYear: 224, color: '#af7ac5' },
           { name: '萨珊帝国', startYear: 224, endYear: 651, color: '#8e44ad' },
